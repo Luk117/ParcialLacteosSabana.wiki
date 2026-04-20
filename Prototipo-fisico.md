@@ -72,9 +72,9 @@ Pista lineal de ~60cm × 12cm en cartón kraft con paredes guía laterales. Tres
 
 | Miembro | Rol |
 |---------|-----|
-| Lukas Nieto | Programación Ladder OpenPLC, conexión hardware, pruebas físicas, depuración |
-| Santiago Contreras | Simulación CODESYS, diseño HMI con animaciones, control por tiempo |
-| Nicolas Alonso Torres | Documentación Wiki, diagramas, validación, edición video |
+| Lukas Nieto | Programación Ladder OpenPLC, conexión hardware, pruebas físicas, depuración, wiki (openplc y prototipo) |
+| Nicolas Alonso Torres  | Simulación CODESYS, diseño HMI con animaciones, control por tiempo |
+| Santiago Contreras| Documentación Wiki, diagramas, validación, edición video |
 
 ---
 
