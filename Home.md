@@ -18,7 +18,7 @@ Restricciones: Arduino UNO con OpenPLC Editor v4 (Baremetal) | actuadores simula
 
 ## Índice
 
-[Proceso de Simulacion (Nicolas y Santiago)](https://github.com/Luk117/ParcialLacteosSabana/wiki/_new#1-descripci%C3%B3n-del-proceso)
+[Proceso de Simulacion (Nicolas y Santiago)](https://github.com/Luk117/ParcialLacteosSabana/wiki/Simulacion-CODESYS)
 
 [Simulacion de maqueta fisica (Open PLC)](https://github.com/Luk117/ParcialLacteosSabana/wiki/_new#2-requisitos-del-sistema)
 
