@@ -30,3 +30,104 @@
 | ESTADO | Interno | — | Estado actual (INT, 0-5) |
 | CONTADOR | Interno | — | Vasos procesados (INT) |
 | EST_EQ_0..5 | Interno | — | Comparadores de estado |
+
+
+### 7.1 Estructura del Programa
+
+El programa se ejecuta en Arduino UNO mediante OpenPLC Editor v4 (Autonomy) en modo Baremetal. Implementa una FSM de 6 estados controlada exclusivamente por sensores IR físicos. Los bloques EQ se ubican al final del programa para evitar cascada de estados en un solo ciclo de scan.
+
+### 7.2 Orden de Rungs
+
+**Rungs 1-5 — Parada de emergencia (prioridad máxima):**
+```
+STOP_BTN ──────────────────────( R )── SISTEMA_ON
+STOP_BTN ──────────────────────[MOVE 0 → ESTADO]
+STOP_BTN ──────────────────────( R )── MOTOR_BANDA
+STOP_BTN ──────────────────────( R )── VALVULA
+STOP_BTN ──────────────────────( R )── PISTON
+```
+
+**Rung 6 — Arranque:**
+```
+START_BTN ── EST_EQ_0 ── /SISTEMA_ON ──( S )── SISTEMA_ON
+```
+
+**Rung 7 — ESTADO a 1:**
+```
+START_BTN ── EST_EQ_0 ──[MOVE 1 → ESTADO]
+```
+
+**Rung 8 — Luz verde:**
+```
+SISTEMA_ON ──( )── LUZ_VERDE
+```
+
+**Rung 9 — Motor banda (3 ramas en paralelo):**
+```
+SISTEMA_ON ── EST_EQ_1 ── SEN_LLENADO ──┐
+SISTEMA_ON ── EST_EQ_3 ── SEN_TAPADO  ──┼──( )── MOTOR_BANDA
+SISTEMA_ON ── EST_EQ_5 ── SEN_SALIDA  ──┘
+```
+> Contactos NA de sensores: motor gira mientras sensor = TRUE (sin vaso). Al detectar vaso (FALSE), rama se corta y motor para.
+
+**Rung 10 — Estado 1→2 (vaso llega a llenado):**
+```
+SISTEMA_ON ── EST_EQ_1 ── /SEN_LLENADO ──[MOVE 2 → ESTADO]
+```
+
+**Rung 11 — Válvula ON:**
+```
+SISTEMA_ON ── EST_EQ_2 ──( )── VALVULA
+```
+
+**Rung 12 — Estado 2→3 (confirmar llenado):**
+```
+SISTEMA_ON ── EST_EQ_2 ── START_BTN ──[MOVE 3 → ESTADO]
+```
+
+**Rung 13 — Estado 3→4 (vaso llega a tapado):**
+```
+SISTEMA_ON ── EST_EQ_3 ── /SEN_TAPADO ──[MOVE 4 → ESTADO]
+```
+
+**Rung 14 — Pistón ON:**
+```
+SISTEMA_ON ── EST_EQ_4 ──( )── PISTON
+```
+
+**Rung 15 — Estado 4→5 (confirmar tapado):**
+```
+SISTEMA_ON ── EST_EQ_4 ── START_BTN ──[MOVE 5 → ESTADO]
+```
+
+**Rung 16 — Contador:**
+```
+SISTEMA_ON ── EST_EQ_5 ── /SEN_SALIDA ──[ADD CONTADOR+1 → CONTADOR]
+```
+
+**Rung 17 — Estado 5→1 (reinicio ciclo):**
+```
+SISTEMA_ON ── EST_EQ_5 ── /SEN_SALIDA ──[MOVE 1 → ESTADO]
+```
+
+**Rung 18 — Luz roja:**
+```
+/SISTEMA_ON ──( )── LUZ_ROJA
+```
+
+**Rungs 19-21 — Seguridad (reset al apagar):**
+```
+/SISTEMA_ON ──( R )── MOTOR_BANDA
+/SISTEMA_ON ──( R )── VALVULA
+/SISTEMA_ON ──( R )── PISTON
+```
+
+**Rungs 22-27 — Bloques EQ (al final para evitar cascada):**
+```
+[EQ] ESTADO, 0 → EST_EQ_0
+[EQ] ESTADO, 1 → EST_EQ_1
+[EQ] ESTADO, 2 → EST_EQ_2
+[EQ] ESTADO, 3 → EST_EQ_3
+[EQ] ESTADO, 4 → EST_EQ_4
+[EQ] ESTADO, 5 → EST_EQ_5
+```
