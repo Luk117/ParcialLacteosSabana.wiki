@@ -87,6 +87,8 @@ Pista lineal de ~60cm × 12cm en cartón kraft con paredes guía laterales. Tres
 
 **Validación:** cada respuesta fue verificada mediante pruebas incrementales: primero en simulación (OpenPLC Editor debug), luego en hardware real. Se detectaron y corrigieron errores en el mapeo de pines (glueVars vacío), cascada de estados (EQ al final), y comportamiento de bobinas SET vs normales.
 
+https://claude.ai/share/2da8b42d-265c-448d-aaa0-c10061243a29
+
 
 
 *Automatización y Control de Procesos 2026-1 — Universidad de La Sabana*
