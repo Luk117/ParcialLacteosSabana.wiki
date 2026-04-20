@@ -45,6 +45,9 @@ STOP_BTN ──────────────────────[MOVE
 STOP_BTN ──────────────────────( R )── MOTOR_BANDA
 STOP_BTN ──────────────────────( R )── VALVULA
 STOP_BTN ──────────────────────( R )── PISTON
+
+<img width="1515" height="879" alt="image" src="https://github.com/user-attachments/assets/1298821c-a474-40ac-821e-453ff2db41a5" />
+
 ```
 
 **Rung 6 — Arranque:**
