@@ -8,6 +8,7 @@ Ciclo automatizado: vaso llega por banda → sensor detecta → banda para → l
 Estándares Aplicados
 IEC 61131-3 (lenguaje LADDER) | IEC 61131-1 (requisitos generales PLC) | nomenclatura SNAKE_CASE | diseño por máquina de estados finita (FSM) | separación funcional por rungs.
 
+
 Índice
 
 [Descripción del Proceso](https://github.com/Luk117/ParcialLacteosSabana/wiki/_new#1-descripci%C3%B3n-del-proceso)
