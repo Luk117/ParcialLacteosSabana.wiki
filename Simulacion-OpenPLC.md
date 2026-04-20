@@ -99,6 +99,8 @@ SISTEMA_ON ── EST_EQ_3 ── /SEN_TAPADO ──[MOVE 4 → ESTADO]
 ```
 SISTEMA_ON ── EST_EQ_4 ──( )── PISTON
 ```
+<img width="909" height="906" alt="image" src="https://github.com/user-attachments/assets/de927108-a81d-4d5b-aa15-c305c2e50045" />
+
 
 **Rung 15 — Estado 4→5 (confirmar tapado):**
 ```
@@ -114,6 +116,9 @@ SISTEMA_ON ── EST_EQ_5 ── /SEN_SALIDA ──[ADD CONTADOR+1 → CONTADOR
 ```
 SISTEMA_ON ── EST_EQ_5 ── /SEN_SALIDA ──[MOVE 1 → ESTADO]
 ```
+
+<img width="983" height="625" alt="image" src="https://github.com/user-attachments/assets/a7c8321d-5c89-404a-87e2-d5fcb860b215" />
+
 
 **Rung 18 — Luz roja:**
 ```
@@ -136,6 +141,11 @@ SISTEMA_ON ── EST_EQ_5 ── /SEN_SALIDA ──[MOVE 1 → ESTADO]
 [EQ] ESTADO, 4 → EST_EQ_4
 [EQ] ESTADO, 5 → EST_EQ_5
 ```
+
+<img width="1028" height="1009" alt="image" src="https://github.com/user-attachments/assets/0d4f36c4-4f87-4d54-8ef9-069cc26b98ac" />
+
+<img width="1079" height="934" alt="image" src="https://github.com/user-attachments/assets/65a1bf62-81da-4ae0-9302-baec37bbf9c9" />
+
 
 ### 7.3 Decisiones de Diseño
 
