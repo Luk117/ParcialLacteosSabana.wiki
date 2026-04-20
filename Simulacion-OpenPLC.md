@@ -131,3 +131,10 @@ SISTEMA_ON ── EST_EQ_5 ── /SEN_SALIDA ──[MOVE 1 → ESTADO]
 [EQ] ESTADO, 4 → EST_EQ_4
 [EQ] ESTADO, 5 → EST_EQ_5
 ```
+
+### 7.3 Decisiones de Diseño
+
+- **EQ al final:** los bloques de comparación se ubicaron como últimos rungs para que el valor de EST_EQ_x se actualice al cierre del scan, evitando que múltiples transiciones ocurran en un mismo ciclo (cascada de estados).
+- **Bobina SET en arranque:** SISTEMA_ON usa (S) para mantener el estado encendido al soltar el pulsador START. Se resetea con (R) mediante STOP_BTN.
+- **Contactos NC en sensores:** los sensores FC-51 entregan LOW al detectar objeto, por lo que se usan contactos negados (/SEN_x) para representar "vaso presente".
+- **START doble función:** el mismo pulsador arranca el sistema (estado 0→1) y confirma operaciones de llenado (2→3) y tapado (4→5), simulando un sensor de nivel y un sensor de fin de carrera respectivamente.
