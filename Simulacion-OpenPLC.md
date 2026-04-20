@@ -72,6 +72,9 @@ SISTEMA_ON ── EST_EQ_5 ── SEN_SALIDA  ──┘
 ```
 > Contactos NA de sensores: motor gira mientras sensor = TRUE (sin vaso). Al detectar vaso (FALSE), rama se corta y motor para.
 
+<img width="826" height="969" alt="image" src="https://github.com/user-attachments/assets/7bc3f9ff-5a28-40c0-a8cc-68125cf29663" />
+
+
 **Rung 10 — Estado 1→2 (vaso llega a llenado):**
 ```
 SISTEMA_ON ── EST_EQ_1 ── /SEN_LLENADO ──[MOVE 2 → ESTADO]
