@@ -1,4 +1,4 @@
-## 4. Máquina de Estados
+## 4. Estados
 
 | Estado | Nombre | Salidas | Transición |
 |--------|--------|---------|------------|
