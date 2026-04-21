@@ -211,6 +211,7 @@ El HMI muestra en tiempo real el estado completo del proceso automatizado.
 | 💡 | `IND_E3` | 🟡 Amarillo | BANDA→TAP |
 | 💡 | `IND_E4` | 🟠 Naranja | SELLANDO |
 | 💡 | `IND_E5` | 🟡 Amarillo | SALIDA |
+
 **Animaciones del proceso**
 - Banda transportadora en movimiento durante Estados 1, 3 y 5
 - Válvula con animación de apertura/cierre durante Estado 2
