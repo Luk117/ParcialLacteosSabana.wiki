@@ -4,7 +4,7 @@ La validación a nivel de simulación se realizó en **CODESYS V3.5**, verifican
 
 ## Lógica Ladder Implementada
 
-La lógica se estructuró en **tres bloques** y **21 rungs** usando una variable entera `ESTADO` (INT, valor inicial 0) para controlar la secuencia del proceso.
+La lógica se estructuró en **tres bloques** y **27 rungs** usando una variable entera `ESTADO` (INT, valor inicial 0) para controlar la secuencia del proceso.
 
 ### Variables utilizadas
 
