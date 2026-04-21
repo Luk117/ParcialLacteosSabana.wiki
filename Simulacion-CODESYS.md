@@ -222,4 +222,4 @@ El HMI muestra en tiempo real el estado completo del proceso automatizado.
 - Estado de `S_LLENADO`, `S_NIVEL`, `S_TAPADO`
 - Estado de `BANDA`, `VALVULA`, `PISTON`
 
-> 📸 *[Insertar capturas del HMI aquí]*
+<img width="605" height="536" alt="image" src="https://github.com/user-attachments/assets/fcb3e4ff-2e9c-43f6-bdff-f5742c89defd" />
