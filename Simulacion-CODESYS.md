@@ -49,7 +49,6 @@ Activa `PROCESO_ON` cuando se presiona START y no hay emergencia ni paro activo.
 **Rung 2 — Paro de emergencia**
 ```
 |--[ STOP_E ]--( RESET PROCESO_ON )--|
-|--[ EMERGENCIA ]--|
 ```
 Desactiva `PROCESO_ON` inmediatamente ante cualquier paro.
 
