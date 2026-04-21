@@ -176,3 +176,42 @@ Cuando el timer de salida cumple los 2 segundos → regresa al Estado 1 para ini
 Al presionar STOP_E, el estado se resetea a 0 inmediatamente, deteniendo cualquier actuador activo.
 
 ***
+### Bloque 3 — Indicadores de Estado (Rungs 22–27)
+
+| Rung | Condición | Bobina activada | Descripción |
+|------|-----------|-----------------|-------------|
+| 22 | EQ(ESTADO=0) | `IND_E0` | Proceso en espera |
+| 23 | EQ(ESTADO=1) | `IND_E1` | Banda hacia llenado activa |
+| 24 | EQ(ESTADO=2) | `IND_E2` | Llenado en curso |
+| 25 | EQ(ESTADO=3) | `IND_E3` | Banda hacia tapado activa |
+| 26 | EQ(ESTADO=4) | `IND_E4` | Pistón sellando |
+| 27 | EQ(ESTADO=5) | `IND_E5` | Salida del vaso |
+
+***
+
+## HMI en CODESYS Visualization
+
+El HMI muestra en tiempo real el estado completo del proceso automatizado.
+
+### Componentes del HMI
+
+**Panel de control**
+- Botón virtual **START** — inicia el proceso y resetea la emergencia
+- Botón virtual **STOP EMERGENCIA** — detiene el proceso desde cualquier estado
+
+**Indicadores del proceso**
+- Luz **RUN** (verde) — activa cuando `PROCESO_ON = TRUE`
+- Luz **ALARMA** (roja) — activa cuando `EMERGENCIA = TRUE`
+- Indicadores **E0 a E5** — se ilumina el correspondiente al estado activo
+
+**Animaciones del proceso**
+- Banda transportadora en movimiento durante Estados 1, 3 y 5
+- Válvula con animación de apertura/cierre durante Estado 2
+- Pistón con animación de extensión/retracción durante Estado 4
+- Vaso desplazándose entre la estación de llenado y tapado
+
+**Indicadores de sensores y actuadores en tiempo real**
+- Estado de `S_LLENADO`, `S_NIVEL`, `S_TAPADO`
+- Estado de `BANDA`, `VALVULA`, `PISTON`
+
+> 📸 *[Insertar capturas del HMI aquí]*
