@@ -21,7 +21,6 @@
 
 Cada sugerencia proporcionada por las herramientas de IA fue verificada por el equipo mediante:
 
-- Contraste con el material de clase del curso de Automatización y Control de Procesos
 - Revisión del enunciado oficial del examen
 - Pruebas de ejecución directa en CODESYS y OpenPLC
 - Análisis y discusión en equipo antes de aplicar cualquier cambio al proyecto
