@@ -30,7 +30,7 @@ Restricciones:
 
 ## Índice
 
-[Proceso de Simulacion (Nicolas y Santiago)](https://github.com/Luk117/ParcialLacteosSabana/wiki/Simulacion-CODESYS)
+[Proceso de Simulacion ](https://github.com/Luk117/ParcialLacteosSabana/wiki/Simulacion-CODESYS)
 
 [Simulacion de maqueta fisica (Open PLC)](https://github.com/Luk117/ParcialLacteosSabana/wiki/Simulacion-OpenPLC)
 
