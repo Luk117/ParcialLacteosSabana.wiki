@@ -16,3 +16,13 @@ La lógica se estructuró en **tres bloques** y **21 rungs** usando una variable
 | `S_LLENADO` | BOOL | Sensor infrarrojo — vaso en estación de llenado |
 | `S_NIVEL` | BOOL | Sensor infrarrojo — vaso en posición de llenado |
 | `S_TAPADO` | BOOL | Sensor infrarrojo — vaso en estación de tapado |
+
+#### Salidas
+| Variable | Tipo | Descripción |
+|----------|------|-------------|
+| `BANDA` | BOOL | Motorreductor de la banda transportadora |
+| `VALVULA` | BOOL | Válvula de dosificación de yogur |
+| `PISTON` | BOOL | Pistón neumático de sellado |
+| `LUZ_RUN` | BOOL | Luz piloto verde — proceso activo |
+| `LUZ_ALARM` | BOOL | Luz piloto roja — emergencia |
+| `IND_E0`–`IND_E5` | BOOL | Indicadores luminosos de estado activo |
