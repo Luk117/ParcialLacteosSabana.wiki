@@ -80,3 +80,99 @@ Al presionar START nuevamente, se limpia la emergencia y el sistema puede arranc
 ```
 
 ***
+### Bloque 2 — Secuencia de Estados (Rungs 7–21)
+
+La secuencia sigue el flujo: **E0 → E1 → E2 → E3 → E4 → E5 → E1** (ciclo automático continuo).
+
+**Rung 7 — Transición E0 → E1**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=0 ]--[ MOVE IN=1 ]--> ESTADO--|
+```
+Al arrancar con `PROCESO_ON=TRUE` y `ESTADO=0`, avanza inmediatamente al Estado 1.
+
+**Rung 8 — Estado 1: BANDA activa**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=1 ]--( BANDA )--|
+```
+La banda transportadora se activa para llevar el vaso hacia la estación de llenado.
+
+**Rung 9 — Transición E1 → E2**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=1 ]--[ S_LLENADO ]--[ MOVE IN=2 ]--> ESTADO--|
+```
+Cuando el sensor infrarrojo `S_LLENADO` detecta el vaso → avanza al Estado 2.
+
+**Rung 10 — Estado 2: VÁLVULA activa**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=2 ]--( VALVULA )--|
+```
+La válvula se abre para dosificar el yogur en el vaso.
+
+**Rung 11 — Timer T_LLENADO (PT = T#5S)**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=2 ]--[ TON T_LLENADO PT=T#5S ]--|
+```
+El timer de llenado corre durante 5 segundos mientras el proceso está en Estado 2.
+
+**Rung 12 — Transición E2 → E3**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=2 ]--[ S_NIVEL ]--|
+                                  --[ T_LLENADO.Q ]--[ MOVE IN=3 ]--> ESTADO
+```
+La transición ocurre cuando `S_NIVEL` detecta nivel correcto **Y** `T_LLENADO.Q` confirma que se cumplió el tiempo de llenado.
+
+**Rung 13 — Estado 3: BANDA activa**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=3 ]--( BANDA )--|
+```
+La banda lleva el vaso lleno desde la estación de llenado hacia la estación de tapado.
+
+**Rung 14 — Transición E3 → E4**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=3 ]--[ S_TAPADO ]--[ MOVE IN=4 ]--> ESTADO--|
+```
+Cuando `S_TAPADO` detecta el vaso en posición → avanza al Estado 4.
+
+**Rung 15 — Estado 4: PISTÓN activo**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=4 ]--( PISTON )--|
+```
+El pistón neumático se extiende para sellar la tapa de aluminio sobre el vaso.
+
+**Rung 16 — Timer T_PISTON (PT = T#3S)**
+```
+|--[ EQ: ESTADO=4 ]--[ TON T_PISTON PT=T#3S ]--|
+```
+El timer del pistón corre durante 3 segundos mientras el proceso está en Estado 4.
+
+**Rung 17 — Transición E4 → E5**
+```
+|--[ T_PISTON.Q ]--[ MOVE IN=5 ]--> ESTADO--|
+```
+Cuando el timer del pistón cumple los 3 segundos → avanza al Estado 5.
+
+**Rung 18 — Estado 5: BANDA activa**
+```
+|--[ PROCESO_ON ]--[ EQ: ESTADO=5 ]--( BANDA )--|
+```
+La banda extrae el vaso sellado de la estación de tapado.
+
+**Rung 19 — Timer T_SALIDA (PT = T#2S)**
+```
+|--[ EQ: ESTADO=5 ]--[ TON T_SALIDA PT=T#2S ]--|
+```
+El timer de salida corre durante 2 segundos mientras el proceso está en Estado 5.
+
+**Rung 20 — Transición E5 → E1 (ciclo automático)**
+```
+|--[ T_SALIDA.Q ]--[ MOVE IN=1 ]--> ESTADO--|
+```
+Cuando el timer de salida cumple los 2 segundos → regresa al Estado 1 para iniciar el siguiente ciclo automáticamente.
+
+**Rung 21 — Paro de emergencia fuerza ESTADO = 0**
+```
+|--[ STOP_E ]--[ MOVE IN=0 ]--> ESTADO--|
+```
+Al presionar STOP_E, el estado se resetea a 0 inmediatamente, deteniendo cualquier actuador activo.
+
+***
