@@ -153,3 +153,18 @@ SISTEMA_ON ── EST_EQ_5 ── /SEN_SALIDA ──[MOVE 1 → ESTADO]
 - **Bobina SET en arranque:** SISTEMA_ON usa (S) para mantener el estado encendido al soltar el pulsador START. Se resetea con (R) mediante STOP_BTN.
 - **Contactos NC en sensores:** los sensores FC-51 entregan LOW al detectar objeto, por lo que se usan contactos negados (/SEN_x) para representar "vaso presente".
 - **START doble función:** el mismo pulsador arranca el sistema (estado 0→1) y confirma operaciones de llenado (2→3) y tapado (4→5), simulando un sensor de nivel y un sensor de fin de carrera respectivamente.
+
+### 7.4 Maqueta
+
+Lo primero fue montar todo el cableado a los pines respectivos de sensores, leds, entradas y salidas. Para este prototipo se uso el driver L298N que recibe la senal del arduino y se extiende a dos out para los motores conectados a unas llantas
+
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/2a34c1d0-aa0b-41b1-94ef-9cd6ed9b8398" />
+
+Las llantas estan conectadas a los motores y se activan al usar el pulsador de start inicando un led verde. Con el pulsador de stop se detiene el proceso y se prende el led rojo
+
+<img width="1280" height="716" alt="image" src="https://github.com/user-attachments/assets/3c35098f-ffbd-498a-8005-73933143242d" />
+
+
+El prototipo esta montado con tablas de MDF juntandas al motor y los sensores con silicona, ademas de incluir un sticker de la empresa Lacteos Sabana Centro S.A
+
+<img width="1600" height="1200" alt="image" src="https://github.com/user-attachments/assets/8ab9c976-3522-4226-892d-f954e002ba3e" />
