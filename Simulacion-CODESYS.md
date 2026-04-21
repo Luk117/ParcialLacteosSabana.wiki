@@ -200,10 +200,17 @@ El HMI muestra en tiempo real el estado completo del proceso automatizado.
 - Botón virtual **STOP EMERGENCIA** — detiene el proceso desde cualquier estado
 
 **Indicadores del proceso**
-- Luz **RUN** (verde) — activa cuando `PROCESO_ON = TRUE`
-- Luz **ALARMA** (roja) — activa cuando `EMERGENCIA = TRUE`
 - Indicadores **E0 a E5** — se ilumina el correspondiente al estado activo
+### Indicadores del HMI
 
+| Lámpara | Variable | Color ON | Etiqueta |
+|---------|----------|----------|----------|
+| 💡 | `IND_E0` | 🔵 Azul | REPOSO |
+| 💡 | `IND_E1` | 🟡 Amarillo | BANDA→LLE |
+| 💡 | `IND_E2` | 🟢 Verde | LLENANDO |
+| 💡 | `IND_E3` | 🟡 Amarillo | BANDA→TAP |
+| 💡 | `IND_E4` | 🟠 Naranja | SELLANDO |
+| 💡 | `IND_E5` | 🟡 Amarillo | SALIDA |
 **Animaciones del proceso**
 - Banda transportadora en movimiento durante Estados 1, 3 y 5
 - Válvula con animación de apertura/cierre durante Estado 2
