@@ -206,9 +206,9 @@ El HMI muestra en tiempo real el estado completo del proceso automatizado.
 | Lámpara | Variable | Color ON | Etiqueta |
 |---------|----------|----------|----------|
 | 💡 | `IND_E0` | 🔵 Azul | REPOSO |
-| 💡 | `IND_E1` | 🟡 Amarillo | BANDA→LLE |
+| 💡 | `IND_E1` | 🟡 Amarillo | BANDA→LLENANDO |
 | 💡 | `IND_E2` | 🟢 Verde | LLENANDO |
-| 💡 | `IND_E3` | 🟡 Amarillo | BANDA→TAP |
+| 💡 | `IND_E3` | 🟡 Amarillo | BANDA→SELLADO |
 | 💡 | `IND_E4` | 🟠 Naranja | SELLANDO |
 | 💡 | `IND_E5` | 🟣 Morado | SALIDA |
 
